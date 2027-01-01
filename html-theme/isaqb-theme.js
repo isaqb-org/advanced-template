@@ -104,6 +104,14 @@
       }
     : { toLight: "Switch to light theme", toDark: "Switch to dark theme" };
 
+  // Drawn icons instead of the characters ☀ and ☾, which Montserrat lacks
+  const SVG = 'viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  const icons = {
+    sun: `<svg ${SVG}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,
+    moon: `<svg ${SVG}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`,
+  };
+
   const btn = document.createElement("button");
   btn.id = "theme-toggle";
   btn.type = "button";
@@ -111,7 +119,7 @@
   function render() {
     const theme = effectiveTheme();
     const dark = theme === "dark";
-    btn.textContent = dark ? "☀" : "☾";
+    btn.innerHTML = dark ? icons.sun : icons.moon;
     const label = dark ? labels.toLight : labels.toDark;
     btn.setAttribute("aria-label", label);
     btn.setAttribute("title", label);
@@ -131,5 +139,11 @@
 
   render();
   prefersDark?.addEventListener("change", render);
-  document.body.appendChild(btn);
+  // At the top right of the title band (see THEME TOGGLE in the CSS); without a header, on the page.
+  const header = document.getElementById("header");
+  if (header) {
+    header.prepend(btn);
+  } else {
+    document.body.appendChild(btn);
+  }
 })();
