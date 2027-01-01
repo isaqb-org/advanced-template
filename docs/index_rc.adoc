@@ -1,13 +1,11 @@
 include::config/setup.adoc[]
 
-= image:isaqb-logo.png[width=150,role=theme-swap]Certified Professional for Software Architecture^(R)^ (CPSA)
-- Curriculum {curriculum-name} [{curriculum-short}] – Release Candidate -
+= Certified Professional for Software Architecture (CPSA)^(R)^ Advanced Level{title-break}**{curriculum-short}** __– {curriculum-name} (Release Candidate)__
 :!toc:
 
 :repo-name: advanced-template
 
 The international Software Architecture Qualification Board (link:https://isaqb.org[iSAQB]) defines curricula on several levels for software architects.
-
 The **Release Candidates** of the **{curriculum-name} [{curriculum-short}]** advanced level curriculum are currently maintained and published in both English (EN) and German (DE). Maintainers of this curriculum and voluntary reviewers collaborate on https://github.com/isaqb-org[GitHub] to improve the curriculum.
 
 == Current Release Candidate {release-version}
