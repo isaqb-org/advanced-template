@@ -5,8 +5,8 @@
 #   ./curriculum-build.sh pdf DE REMARKS
 set -eu
 
-IMAGE="ghcr.io/isaqb-org/curriculum-builder:2026.4-rev0"
-DIGEST="sha256:4099b841abbda739a5abac51f80ee77732c7ac269e6d3d85619e250487588886"
+IMAGE="ghcr.io/isaqb-org/curriculum-builder:2027.1-rev0"
+DIGEST="sha256:2f90fc6c3f5d417937fc02472fc3403ee00091f1873b902b04cfcfdae217d999"
 
 REPO_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
